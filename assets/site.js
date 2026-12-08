@@ -16,7 +16,6 @@ document.addEventListener('keydown', event => {
 });
 const search = document.querySelector('#lookup');
 if (search) {
-  const cards = [...document.querySelectorAll('.people-grid .tile')];
   const filters = [...document.querySelectorAll('.filters button')];
   const count = document.querySelector('.count');
   const empty = document.querySelector('#empty');
@@ -24,7 +23,7 @@ if (search) {
   function update() {
     const term = search.value.trim().toLocaleLowerCase();
     let found = 0;
-    for (const card of cards) {
+    for (const card of document.querySelectorAll('.people-grid .tile')) {
       const visible = (role === '전체' || card.dataset.role === role) && card.dataset.search.toLocaleLowerCase().includes(term);
       card.hidden = !visible;
       if (visible) found++;
